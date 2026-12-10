@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Start a Project | FORTI Ecosystem</title>
+<link rel="icon" href="FORTI MAIN.png" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Sora:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="site-header"><div class="wrap">
+<a href="index.html" class="logo">FORTI<b>.</b><small></small></a>
+<nav class="nav" id="nav"><a href="index.html">Home</a><a href="design.html">Design</a><a href="tech.html">Tech</a><a href="security.html">Security</a><a href="index.html#work">Work</a></nav>
+<div style="display:flex;gap:12px;align-items:center"><a href="start.html" class="btn head-cta">Start a project</a>
+<button class="menu-btn" aria-label="Menu" onclick="document.getElementById('nav').classList.toggle('open')"><i class="fas fa-bars"></i></button></div>
+</div></header>
+
+<main class="start"><div class="wrap">
+ <div class="intro">
+  <h1>Start a project</h1>
+  <p>Tell us about your vision. We handle the engineering.</p>
+  <ul class="steps">
+   <li><i class="fas fa-paper-plane"></i><div><b>Send the brief</b><span>Scope, timeline, and goals in a few lines.</span></div></li>
+   <li><i class="fas fa-magnifying-glass"></i><div><b>We review it</b><span>The right division reads your message.</span></div></li>
+   <li><i class="fas fa-envelope-open-text"></i><div><b>You hear back by email</b><span>With questions, a plan, or a quote.</span></div></li>
+  </ul>
+ </div>
+ <div class="form-box">
+  <div id="form-container">
+   <form id="project-form" action="https://formspree.io/f/movglezr" method="POST">
+    <div class="row">
+     <div class="field"><label for="name">Name</label><input type="text" id="name" name="name" placeholder="John Doe" required></div>
+     <div class="field"><label for="email">Email</label><input type="email" id="email" name="email" placeholder="john@company.com" required></div>
+    </div>
+    <div class="row">
+     <div class="field"><label for="company">Company / Org</label><input type="text" id="company" name="company" placeholder="Optional"></div>
+     <div class="field"><label for="service">Division required</label><select id="service" name="service">
+      <option value="Forti Design">Forti Design (Branding/UI)</option>
+      <option value="Forti Security AI">Forti Security AI</option>
+      <option value="Forti Tech">Forti Tech (Software/Web)</option>
+      <option value="Forti Core">Forti Core (Strategy)</option>
+      <option value="Other">Other / General Inquiry</option></select></div>
+    </div>
+    <div class="field"><label for="message">Project details</label><textarea id="message" name="message" rows="5" placeholder="Describe the scope, timeline, and goals..." required></textarea></div>
+    <p class="err" id="err" role="alert"></p>
+    <button type="submit" class="btn" id="submit-btn" style="justify-content:center">Send project details</button>
+   </form>
+  </div>
+  <div id="form-status">
+   <i class="fas fa-check-circle"></i><h2>Message received</h2>
+   <p>Thanks. Our team will review your details and reply by email.</p>
+   <a href="index.html" class="btn">Back to home</a>
+  </div>
+ </div>
+</div></main>
+<footer><div class="wrap"><span>&copy; 2025 FORTI Ecosystem. Built for the future.</span>
+<div class="links"><a href="#"><i class="fab fa-linkedin"></i> LinkedIn</a><a href="#"><i class="fab fa-github"></i> GitHub</a><a href="mailto:meetforti@gmail.com"><i class="fas fa-envelope"></i> Email</a></div></div></footer>
+<script>
+const form=document.getElementById("project-form"),box=document.getElementById("form-container"),done=document.getElementById("form-status"),btn=document.getElementById("submit-btn"),err=document.getElementById("err");
+function fail(m){err.textContent=m;err.style.display="block";btn.textContent="Send project details";btn.style.opacity="1";}
+form.addEventListener("submit",function(e){
+  e.preventDefault();err.style.display="none";
+  btn.textContent="Sending...";btn.style.opacity=".7";
+  fetch(form.action,{method:form.method,body:new FormData(form),headers:{'Accept':'application/json'}})
+  .then(r=>{ if(r.ok){form.reset();box.style.display="none";done.style.display="block";}
+    else r.json().then(d=>fail(d.errors?d.errors.map(x=>x.message).join(", "):"Something went wrong. Please try again."));})
+  .catch(()=>fail("Network error. Check your connection and try again."));
+});
+</script>
+</body>
+</html>
